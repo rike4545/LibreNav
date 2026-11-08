@@ -258,4 +258,4 @@ The GitHub Actions CI workflow runs the code quality checks and static build for
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+GNU General Public License v2.0 only (GPL-2.0-only) — see [LICENSE](LICENSE).
