@@ -78,7 +78,11 @@ export async function fetchWazeTraffic(
   url.searchParams.set('bottom_left', `${bounds.southWest.lat.toFixed(6)},${bounds.southWest.lng.toFixed(6)}`);
   url.searchParams.set('top_right', `${bounds.northEast.lat.toFixed(6)},${bounds.northEast.lng.toFixed(6)}`);
 
-  if (Date.now() < throttledUntil) return EMPTY;
+  if (Date.now() < throttledUntil) {
+    // Keep cooldown as a failure so callers retain the last successful traffic
+    // snapshot instead of replacing it with an empty result.
+    throw new WazeThrottled();
+  }
 
   // Observed 503s and 20s+ responses on this endpoint, so allow one retry and
   // keep a hard ceiling — traffic is an enhancement and must never stall nav.
