@@ -88,3 +88,21 @@ test('business search rejects malformed success payloads instead of returning fa
   await assert.rejects(searchBusinesses('coffee'), (error) =>
     error instanceof LocalDataError && error.status === 502 && /invalid response/.test(error.message));
 });
+
+test('Waze quota cooldown remains an error so callers can preserve the last successful traffic data', async () => {
+  let calls = 0;
+  const { fetchWazeTraffic, WazeThrottled } = loadModule('../lib/services/waze.ts',
+    async () => {
+      calls += 1;
+      return { status: 429 };
+    },
+    { '@/lib/config': { getLocalDataKey: () => 'test-key' } });
+  const bounds = {
+    southWest: { lat: 40.7, lng: -74.0 },
+    northEast: { lat: 40.8, lng: -73.9 }
+  };
+
+  await assert.rejects(fetchWazeTraffic(bounds), (error) => error instanceof WazeThrottled);
+  await assert.rejects(fetchWazeTraffic(bounds), (error) => error instanceof WazeThrottled);
+  assert.equal(calls, 1, 'the active cooldown must not spend another metered request');
+});
