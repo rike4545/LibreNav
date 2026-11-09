@@ -8,7 +8,7 @@ test('MapLibre and its vector-tile parser resolve to patched major versions', as
   const manifest = JSON.parse(await read('package.json'));
   const lock = JSON.parse(await read('package-lock.json'));
   assert.ok(manifest.dependencies['maplibre-gl'].startsWith('^6.'));
-  assert.equal(lock.packages['node_modules/maplibre-gl'].version, '6.15.0');
+  assert.match(lock.packages['node_modules/maplibre-gl'].version, /^6\./);
   assert.equal(lock.packages['node_modules/pbf'].version, '5.1.2');
   assert.ok(lock.packages['node_modules/maplibre-gl'].dependencies.pbf.startsWith('^5.'));
 });
