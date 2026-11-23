@@ -88,6 +88,14 @@ test('decoder rejects invalid coordinates and out-of-range latitude/longitude', 
   assert.equal(trip.decodeTrip('?trip=40,181,Somewhere'), null);
 });
 
+test('legacy decoder rejects invalid and out-of-range coordinates', () => {
+  assert.equal(trip.decodeTrip('?to=not-a-latitude,12'), null);
+  assert.equal(trip.decodeTrip('?to=91,12'), null);
+  assert.equal(trip.decodeTrip('?to=-91,12'), null);
+  assert.equal(trip.decodeTrip('?to=40,181'), null);
+  assert.equal(trip.decodeTrip('?to=40,-181'), null);
+});
+
 test('decoder keeps legacy single-destination links working', () => {
   const decoded = trip.decodeTrip('?to=40.7,-73.4&toName=Legacy%20place');
   assert.ok(decoded);
