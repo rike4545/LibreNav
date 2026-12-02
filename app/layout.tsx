@@ -38,9 +38,8 @@ export const viewport: Viewport = {
   ],
   width: 'device-width',
   initialScale: 1,
-  // Pinch-zoom is the map's job; page zoom just fights the fixed layout.
-  maximumScale: 1,
-  userScalable: false,
+  // Page zoom stays on so low-vision readers can enlarge the panels. The map
+  // canvas handles its own pinch gestures (MapLibre sets touch-action on it).
   viewportFit: 'cover'
 };
 
