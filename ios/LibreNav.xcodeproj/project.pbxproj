@@ -196,6 +196,8 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
+				INFOPLIST_KEY_CFBundleDisplayName = LibreNav;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation";
 				PRODUCT_BUNDLE_IDENTIFIER = org.librenav.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -217,6 +219,8 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
+				INFOPLIST_KEY_CFBundleDisplayName = LibreNav;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation";
 				PRODUCT_BUNDLE_IDENTIFIER = org.librenav.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
