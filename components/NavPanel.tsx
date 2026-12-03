@@ -106,7 +106,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
 
         {next ? (
           <div className="flex items-center gap-2.5 border-t border-line px-4 py-2.5 text-sm text-subtle">
-            <span className="text-xs uppercase tracking-[0.18em]">Then</span>
+            <span className="text-xs">Then</span>
             <ManeuverIcon kind={next.kind} className="h-4 w-4 shrink-0" />
             <span className="truncate">{next.streetNames[0] ?? next.instruction}</span>
           </div>
@@ -137,7 +137,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
         </div>
       ) : null}
 
-      {nextStop ? <div className="pointer-events-auto max-w-2xl truncate rounded-full border border-line bg-surface/95 px-4 py-2 text-sm text-muted shadow-panel"><span className="mr-2 text-xs font-semibold uppercase tracking-wider text-subtle">Next stop</span><span className="font-medium text-fg">{nextStop}</span></div> : null}
+      {nextStop ? <div className="pointer-events-auto max-w-2xl truncate rounded-full border border-line bg-surface/95 px-4 py-2 text-sm text-muted shadow-panel"><span className="mr-2 text-xs font-semibold text-subtle">Next stop</span><span className="font-medium text-fg">{nextStop}</span></div> : null}
 
       {banner}
     </div>
@@ -147,7 +147,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="text-center">
-      <div className="text-xs uppercase tracking-[0.18em] text-subtle">{label}</div>
+      <div className="text-xs text-subtle">{label}</div>
       <div className="text-base font-semibold tabular-nums text-fg">{value}</div>
     </div>
   );

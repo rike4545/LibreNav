@@ -1598,7 +1598,7 @@ export function MapShell() {
               {geoDenied ? <span className="hidden text-xs text-amber-400 sm:inline">GPS off</span> : null}
               {recording ? (
                 <span className="flex shrink-0 items-center gap-1.5 text-xs text-rose-300">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+                  <span className="h-2 w-2 motion-safe:animate-pulse rounded-full bg-rose-400" />
                   {track.length ? formatDistanceKm(trackDistanceKm(track), preferences.imperial) : 'REC'}
                 </span>
               ) : null}
@@ -2020,7 +2020,7 @@ export function MapShell() {
                 {/* minmax(0,…) lets the turn list shrink; a bare 1fr floors at its
                     longest instruction and pushes the range card off-panel. */}
                 <div className="rounded-2xl border border-line bg-raised p-3">
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-subtle">First turns</div>
+                  <div className="text-xs font-semibold text-subtle">First turns</div>
                   <div className="mt-2 space-y-1.5">
                     {route.maneuvers.slice(0, 3).map((maneuver, index) => (
                       <div key={`${maneuver.shapeIndex}-${index}`} className="flex items-center gap-2.5">
@@ -2044,7 +2044,7 @@ export function MapShell() {
                       weather.caution ? 'border-amber-500/40 bg-amber-500/10' : 'border-line bg-raised'
                     )}
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-muted">
                       <CloudSun className="h-3.5 w-3.5" />
                       On arrival
                     </div>
@@ -2077,7 +2077,7 @@ export function MapShell() {
                       range.reachable ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'
                     )}
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-muted">
                       <Zap className="h-3.5 w-3.5" />
                       Range estimate
                     </div>
