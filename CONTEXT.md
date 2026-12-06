@@ -25,6 +25,6 @@ Expected: all four npm steps exit 0 (same as `ci.yml`) and `** BUILD SUCCEEDED *
 - Open PRs: #50 (validate shared-trip coordinates), #47 (license wording), #48 (Dependabot auto-merge) and dependency bumps (#41, #45, #46, #52–#55).
 
 ## Pick up here
-Merge PR #50, then work the accessibility audit (issue #16).
+Get PR #50 ready for the owner to merge, then work the accessibility audit (issue #16).
 
 _Last updated: 2026-12-06_
