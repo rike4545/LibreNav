@@ -156,7 +156,7 @@ export function LayersSheet({
           className="sheet-max mx-auto w-[min(60rem,100%)] rounded-[1.75rem] border border-line bg-surface shadow-panel"
         >
           <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-subtle">Layers</h2>
+            <h2 className="text-xs font-semibold text-subtle">Layers</h2>
             <button
               type="button"
               onClick={onClose}
@@ -168,7 +168,7 @@ export function LayersSheet({
           </div>
 
           <div className="sheet-scroll border-t border-line p-4">
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-subtle">Basemap</h3>
+            <h3 className="mb-2 text-xs font-semibold text-subtle">Basemap</h3>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {styles.map((style) => {
                 const active = style.id === currentId;
@@ -204,7 +204,7 @@ export function LayersSheet({
               })}
             </div>
 
-            <h3 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-subtle">Overlays</h3>
+            <h3 className="mb-2 mt-5 text-xs font-semibold text-subtle">Overlays</h3>
             <div className="grid gap-2 sm:grid-cols-2">
               {overlays.map((row) => (
                 <OverlayToggle
