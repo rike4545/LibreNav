@@ -52,7 +52,7 @@ export function decodeTrip(search: string): { waypoints: Waypoint[]; options: Ro
     const legacy = params.get('to');
     if (!legacy) return null;
     const [lat, lng] = legacy.split(',').map(Number);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     return {
       waypoints: [
         {
