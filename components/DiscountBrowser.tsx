@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BatteryCharging, Car, Landmark, Map, ScanEye, Search, ShoppingBag, Sparkles, Wallet, X } from 'lucide-react';
+import { BatteryCharging, Car, Landmark, Map, ScanEye, Search, ShoppingBag, Wallet, Wrench, X } from 'lucide-react';
 import type { DiscountLink, DiscountLinkKind, DiscountSection } from '@/lib/discounts';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +17,7 @@ const DEAL_TONE: Record<DiscountLinkKind, string> = {
 
 const SECTION_ICON: Record<string, typeof Car> = {
   'tesla-ev': Car,
-  'tesla-tools': Sparkles,
+  'tesla-tools': Wrench,
   'charging-programs': BatteryCharging,
   'planning-tools': Map,
   incentives: Landmark,
