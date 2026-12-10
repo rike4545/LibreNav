@@ -231,7 +231,7 @@ export function SearchPanel({
   return (
     <div className="flex min-h-0 flex-col overflow-hidden">
       {/* Pinned: whatever else has to give, the field being typed into stays. */}
-      <div className="flex shrink-0 items-center gap-2 px-4 py-3">
+      <div className="flex shrink-0 items-center gap-2 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-inset focus-within:ring-sky-400">
         <Search className="h-4 w-4 shrink-0 text-subtle" />
         <input
           value={query}
@@ -447,7 +447,7 @@ export function SearchPanel({
                 {hasRoute ? <button type="button" onClick={onExportRoute} className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium text-muted hover:bg-strong"><Download className="h-4 w-4" /> Export route as GPX</button> : null}
               </div>
               {savedItineraries.length ? <div className="mt-3 border-t border-line pt-3">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-subtle">Saved trips</div>
+                <div className="mb-2 text-xs font-semibold text-subtle">Saved trips</div>
                 <div className="space-y-1.5">
                   {savedItineraries.slice(0, 8).map((itinerary) => <div key={itinerary.id} className="flex items-center gap-2 rounded-xl bg-raised px-3 py-2">
                     <button type="button" onClick={() => onLoadItinerary(itinerary)} className="min-w-0 flex-1 text-left"><span className="block truncate text-sm font-medium text-fg">{itinerary.name}</span><span className="block text-xs text-subtle">{itinerary.waypoints.length} stops · {new Date(itinerary.savedAt).toLocaleDateString()}</span></button>
@@ -463,7 +463,7 @@ export function SearchPanel({
               type="button"
               onClick={() => setShowOptions((value) => !value)}
               aria-expanded={showOptions}
-              className="flex w-full items-center justify-between text-xs font-semibold uppercase tracking-[0.2em] text-subtle hover:text-muted"
+              className="flex w-full items-center justify-between text-xs font-semibold text-subtle hover:text-muted"
             >
               <span className="flex items-center gap-2">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -510,7 +510,7 @@ export function SearchPanel({
               type="button"
               onClick={() => setLoopOpen((value) => !value)}
               aria-expanded={loopOpen}
-              className="flex w-full items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted"
+              className="flex w-full items-center justify-between gap-2 text-xs font-semibold text-muted"
             >
               <span className="flex items-center gap-2">
                 <RefreshCw className="h-3.5 w-3.5" />
@@ -626,7 +626,7 @@ export function SearchPanel({
 }
 
 function SectionHeading({ children }: { children: ReactNode }) {
-  return <div className="text-xs font-semibold uppercase tracking-[0.2em] text-subtle">{children}</div>;
+  return <div className="text-xs font-semibold text-subtle">{children}</div>;
 }
 
 function Chip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
@@ -655,7 +655,7 @@ function RoleButton({ icon, place, onClick }: { icon: ReactNode; place: SavedPla
       <span className="text-sky-300">{icon}</span>
       <span className="min-w-0">
         <span className="block truncate text-sm font-medium text-fg">{place.name}</span>
-        <span className="block text-xs uppercase tracking-wider text-subtle">{place.role}</span>
+        <span className="block text-xs text-subtle">{place.role}</span>
       </span>
     </button>
   );
