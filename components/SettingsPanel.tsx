@@ -214,7 +214,7 @@ export function SettingsPanel({
                 <select
                   value={voiceSettings.voiceUri ?? ''}
                   onChange={(event) => onVoiceSettingsChange({ ...voiceSettings, voiceUri: event.target.value || null })}
-                  className="mt-1 w-full rounded-lg border border-line bg-raised px-2.5 py-2 text-sm text-fg outline-none focus:border-sky-400"
+                  className="mt-1 w-full rounded-lg border border-line bg-raised px-2.5 py-2 text-sm text-fg outline-hidden focus:border-sky-400"
                 >
                   <option value="">Best available for your language</option>
                   {voices.map((voice) => (
@@ -324,7 +324,7 @@ export function SettingsPanel({
         <Section title="Service endpoints" icon={<Server className="h-4 w-4" />}>
           <p className="mb-3 text-xs leading-relaxed text-subtle">
             LibreNav ships pointed at the public OSM services. Point these at your own stack — the bundled{' '}
-            <code className="rounded bg-raised px-1 py-0.5 text-xs">docker-compose.yml</code> runs Valhalla and Photon
+            <code className="rounded-sm bg-raised px-1 py-0.5 text-xs">docker-compose.yml</code> runs Valhalla and Photon
             locally. Browsers block http://localhost from an https page, so use the local dev server for a self-hosted setup.
           </p>
 
@@ -383,7 +383,7 @@ export function SettingsPanel({
               spellCheck={false}
               autoComplete="off"
               onChange={(event) => setLocalDataKey(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-none focus:border-sky-400"
+              className="mt-1 w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-hidden focus:border-sky-400"
             />
           </label>
 
@@ -439,7 +439,7 @@ export function SettingsPanel({
               spellCheck={false}
               autoComplete="off"
               onChange={(event) => setGoogleKey(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-none focus:border-sky-400"
+              className="mt-1 w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-hidden focus:border-sky-400"
             />
           </label>
 
@@ -569,7 +569,7 @@ function NumberField({
             const next = Number(event.target.value);
             if (Number.isFinite(next)) onChange(Math.min(max, Math.max(min, next)));
           }}
-          className="w-24 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-right text-sm tabular-nums text-fg outline-none focus:border-sky-400"
+          className="w-24 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-right text-sm tabular-nums text-fg outline-hidden focus:border-sky-400"
         />
         <span className="w-20 text-xs text-subtle">{suffix}</span>
       </span>
@@ -597,7 +597,7 @@ function SelectField({
         value={value ?? ''}
         disabled={!options.length}
         onChange={(event) => onChange(event.target.value || null)}
-        className="w-48 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-sm text-fg outline-none focus:border-sky-400 disabled:opacity-50"
+        className="w-48 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-sm text-fg outline-hidden focus:border-sky-400 disabled:opacity-50"
       >
         <option value="">{allLabel}</option>
         {options.map((option) => (
@@ -656,7 +656,7 @@ function TextField({ label, value, placeholder, onChange }: { label: string; val
         placeholder={placeholder}
         spellCheck={false}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1 w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-none focus:border-sky-400"
+        className="mt-1 w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-hidden focus:border-sky-400"
       />
     </label>
   );

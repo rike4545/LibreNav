@@ -38,7 +38,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
       {/* Primary maneuver banner */}
       <div
         className={cn(
-          'pointer-events-auto w-full max-w-2xl rounded-3xl border shadow-panel backdrop-blur transition-colors',
+          'pointer-events-auto w-full max-w-2xl rounded-3xl border shadow-panel backdrop-blur-sm transition-colors',
           imminent ? 'border-sky-400/60 bg-sky-950/95' : 'border-line bg-surface/95'
         )}
       >
@@ -114,7 +114,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
       </div>
 
       {rerouting ? (
-        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/20 px-4 py-2 text-sm font-medium text-fg shadow-panel backdrop-blur">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/20 px-4 py-2 text-sm font-medium text-fg shadow-panel backdrop-blur-sm">
           <AlertTriangle className="h-4 w-4" />
           Off route — finding a new way
         </div>

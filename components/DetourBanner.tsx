@@ -22,7 +22,7 @@ export function DetourBanner({ suggestion, onAccept, onDismiss }: Props) {
   const jams = suggestion.avoided.length;
 
   return (
-    <div className="pointer-events-auto flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 px-4 py-2.5 shadow-panel backdrop-blur">
+    <div className="pointer-events-auto flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 px-4 py-2.5 shadow-panel backdrop-blur-sm">
       <CornerUpRight className="h-5 w-5 shrink-0 text-emerald-300" aria-hidden />
 
       <div className="min-w-0 flex-1">

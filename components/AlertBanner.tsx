@@ -28,7 +28,7 @@ export function AlertBanner({ alert, distanceM, imperial }: Props) {
   return (
     <div
       className={cn(
-        'pointer-events-auto flex items-center gap-3 rounded-full border px-4 py-2 shadow-panel backdrop-blur transition-transform',
+        'pointer-events-auto flex items-center gap-3 rounded-full border px-4 py-2 shadow-panel backdrop-blur-sm transition-transform',
         style.tone,
         imminent && 'scale-105'
       )}

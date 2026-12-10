@@ -13,7 +13,7 @@ export default function DiscountsPage() {
   return (
     <main className="page-backdrop min-h-screen px-4 py-6 text-fg">
       <div className="mx-auto max-w-6xl">
-        <div className="rounded-[2rem] border border-line bg-surface p-5 shadow-panel sm:p-8">
+        <div className="rounded-4xl border border-line bg-surface p-5 shadow-panel sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
