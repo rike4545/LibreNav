@@ -25,7 +25,7 @@ export function SpeedPanel({ speedKmh, limitKmh, imperial }: Props) {
       {speedKmh !== null ? (
         <div
           className={cn(
-            'flex h-[4.5rem] w-[4.5rem] flex-col items-center justify-center rounded-2xl border shadow-panel backdrop-blur transition-colors',
+            'flex h-18 w-18 flex-col items-center justify-center rounded-2xl border shadow-panel backdrop-blur-sm transition-colors',
             over ? 'border-rose-400/70 bg-rose-500/90 text-fg' : 'border-line bg-surface/95 text-fg'
           )}
         >

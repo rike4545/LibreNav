@@ -49,7 +49,7 @@ function DiscountCard({ item }: { item: DiscountLink }) {
       target="_blank"
       // `sponsored` on the paid links keeps the markup honest, not just the copy.
       rel={referral ? 'noreferrer noopener sponsored' : 'noreferrer noopener'}
-      className="group flex h-full flex-col rounded-2xl border border-line bg-raised p-4 transition hover:border-sky-400/50 hover:bg-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+      className="group flex h-full flex-col rounded-2xl border border-line bg-raised p-4 transition hover:border-sky-400/50 hover:bg-strong focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-[0.975rem] font-semibold leading-6 text-fg">{item.title}</h3>
@@ -114,7 +114,7 @@ export function DiscountBrowser({ sections }: Props) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search discounts, e.g. Tesla, cash back, free"
-            className="w-full rounded-full border border-line bg-surface py-3 pl-11 pr-4 text-base text-fg placeholder:text-subtle focus:border-sky-400/60 focus:outline-none"
+            className="w-full rounded-full border border-line bg-surface py-3 pl-11 pr-4 text-base text-fg placeholder:text-subtle focus:border-sky-400/60 focus:outline-hidden"
           />
         </label>
 
