@@ -52,7 +52,7 @@ struct NavPanel: View {
             VStack(alignment: .leading, spacing: 4) {
                 if let progress {
                     Text(Format.distanceM(progress.distanceToManeuver, imperial: imperial))
-                        .font(.system(size: 30, weight: .semibold, design: .rounded))
+                        .font(.system(.title, design: .rounded, weight: .semibold))
                         .monospacedDigit()
                 }
                 Text(step?.instruction ?? "Starting…")
