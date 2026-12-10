@@ -84,8 +84,8 @@ function OverlayToggle({ row, on, onToggle }: { row: OverlayRow; on: boolean; on
       >
         <span
           className={cn(
-            'absolute top-0.5 h-4 w-4 rounded-full bg-surface shadow ring-1 ring-inset ring-line transition-all',
-            on && !blocked ? 'left-[1.125rem]' : 'left-0.5'
+            'absolute top-0.5 h-4 w-4 rounded-full bg-surface shadow-sm ring-1 ring-inset ring-line transition-all',
+            on && !blocked ? 'left-4.5' : 'left-0.5'
           )}
         />
       </span>

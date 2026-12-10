@@ -1523,7 +1523,7 @@ export function MapShell() {
   }, [embed, route, waypoints.length]);
 
   return (
-    <main className="relative h-[100dvh] w-full overflow-hidden bg-surface text-fg">
+    <main className="relative h-dvh w-full overflow-hidden bg-surface text-fg">
       {prefsReady ? (
         <NavMap
           center={mapCenter}
@@ -1627,7 +1627,7 @@ export function MapShell() {
                 rel="noreferrer noopener"
                 aria-label="Support this project"
                 title="Support this project"
-                className="rounded-full border border-amber-400/40 bg-amber-500/15 p-2.5 text-amber-800 shadow-panel dark:text-amber-200 backdrop-blur transition hover:bg-amber-500/25"
+                className="rounded-full border border-amber-400/40 bg-amber-500/15 p-2.5 text-amber-800 shadow-panel dark:text-amber-200 backdrop-blur-sm transition hover:bg-amber-500/25"
               >
                 <Coffee className="h-4 w-4" />
               </a>
@@ -1754,7 +1754,7 @@ export function MapShell() {
       ) : null}
 
       {settingsOpen ? (
-        <div className="safe-pad absolute inset-0 z-50 flex items-center justify-center bg-surface/95 backdrop-blur-sm">
+        <div className="safe-pad absolute inset-0 z-50 flex items-center justify-center bg-surface/95 backdrop-blur-xs">
           <SettingsPanel
             preferences={preferences}
             vehicle={vehicle}
@@ -1772,7 +1772,7 @@ export function MapShell() {
       ) : null}
 
       {!navActive && !selectedCharger && !reportOpen ? (
-        <div className="safe-x absolute inset-x-0 bottom-[var(--map-floor)] z-20">
+        <div className="safe-x absolute inset-x-0 bottom-(--map-floor) z-20">
           <div
             className="sheet-max mx-auto w-[min(60rem,100%)] rounded-[1.75rem] border border-line bg-surface shadow-panel"
             style={{
@@ -2133,7 +2133,7 @@ export function MapShell() {
       ) : null}
 
       {toast ? (
-        <div role="status" aria-live="polite" aria-atomic="true" className="pointer-events-none absolute bottom-40 left-1/2 z-50 -translate-x-1/2 rounded-full border border-line bg-raised px-4 py-2 text-sm text-fg shadow-panel backdrop-blur">
+        <div role="status" aria-live="polite" aria-atomic="true" className="pointer-events-none absolute bottom-40 left-1/2 z-50 -translate-x-1/2 rounded-full border border-line bg-raised px-4 py-2 text-sm text-fg shadow-panel backdrop-blur-sm">
           {toast}
         </div>
       ) : null}

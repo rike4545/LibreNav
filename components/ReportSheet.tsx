@@ -40,7 +40,7 @@ export function ReportSheet({ onReport, onClose }: Props) {
             key={kind}
             type="button"
             onClick={() => onReport(kind)}
-            className={`flex flex-col items-center gap-1.5 rounded-2xl px-2 py-3 text-xs font-bold text-white shadow-sm transition ${tone}`}
+            className={`flex flex-col items-center gap-1.5 rounded-2xl px-2 py-3 text-xs font-bold text-white shadow-xs transition ${tone}`}
           >
             <Icon className="h-5 w-5" aria-hidden />
             {label}
