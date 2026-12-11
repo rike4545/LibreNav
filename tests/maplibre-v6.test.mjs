@@ -9,7 +9,9 @@ test('MapLibre and its vector-tile parser resolve to patched major versions', as
   const lock = JSON.parse(await read('package-lock.json'));
   assert.ok(manifest.dependencies['maplibre-gl'].startsWith('^6.'));
   assert.match(lock.packages['node_modules/maplibre-gl'].version, /^6\./);
-  assert.equal(lock.packages['node_modules/pbf'].version, '5.1.2');
+  const [pbfMajor, pbfMinor, pbfPatch] = lock.packages['node_modules/pbf'].version.split('.').map(Number);
+  assert.equal(pbfMajor, 5);
+  assert.ok(pbfMinor > 1 || (pbfMinor === 1 && pbfPatch >= 2), 'pbf must stay at or above the patched 5.1.2 release');
   assert.ok(lock.packages['node_modules/maplibre-gl'].dependencies.pbf.startsWith('^5.'));
 });
 
