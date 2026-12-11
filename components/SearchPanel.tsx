@@ -239,7 +239,7 @@ export function SearchPanel({
           onFocus={() => onOpenChange(true)}
           placeholder="Search places, addresses, coordinates, or Plus Codes"
           aria-label="Search for a destination"
-          className="w-full border-0 bg-transparent text-base text-fg outline-none placeholder:text-subtle"
+          className="w-full border-0 bg-transparent text-base text-fg outline-hidden placeholder:text-subtle"
         />
         {searching ? <Loader2 className="h-4 w-4 shrink-0 animate-spin text-sky-400" /> : null}
         {query ? (
@@ -403,7 +403,7 @@ export function SearchPanel({
                       aria-label={waypoint.locked ? `Unlock ${waypoint.name} for optimization` : `Keep ${waypoint.name} in place`}
                       aria-pressed={Boolean(waypoint.locked)}
                       title={waypoint.locked ? 'Stop locked in place' : 'Lock stop in place'}
-                      className="shrink-0 rounded p-1 text-subtle hover:bg-strong disabled:opacity-25"
+                      className="shrink-0 rounded-sm p-1 text-subtle hover:bg-strong disabled:opacity-25"
                     >
                       {waypoint.locked ? <Lock className="h-3.5 w-3.5 text-amber-400" /> : <Unlock className="h-3.5 w-3.5" />}
                     </button>
@@ -412,7 +412,7 @@ export function SearchPanel({
                       disabled={index === 0}
                       onClick={() => onMoveWaypoint(waypoint.id, -1)}
                       aria-label={`Move ${waypoint.name} earlier`}
-                      className="shrink-0 rounded p-1 text-subtle hover:bg-strong disabled:opacity-25"
+                      className="shrink-0 rounded-sm p-1 text-subtle hover:bg-strong disabled:opacity-25"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -421,7 +421,7 @@ export function SearchPanel({
                       disabled={index === waypoints.length - 1}
                       onClick={() => onMoveWaypoint(waypoint.id, 1)}
                       aria-label={`Move ${waypoint.name} later`}
-                      className="shrink-0 rounded p-1 text-subtle hover:bg-strong disabled:opacity-25"
+                      className="shrink-0 rounded-sm p-1 text-subtle hover:bg-strong disabled:opacity-25"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -429,7 +429,7 @@ export function SearchPanel({
                       type="button"
                       onClick={() => onRemoveWaypoint(waypoint.id)}
                       aria-label={`Remove ${waypoint.name}`}
-                      className="shrink-0 rounded p-1 text-subtle hover:bg-strong hover:text-rose-300"
+                      className="shrink-0 rounded-sm p-1 text-subtle hover:bg-strong hover:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -451,7 +451,7 @@ export function SearchPanel({
                 <div className="space-y-1.5">
                   {savedItineraries.slice(0, 8).map((itinerary) => <div key={itinerary.id} className="flex items-center gap-2 rounded-xl bg-raised px-3 py-2">
                     <button type="button" onClick={() => onLoadItinerary(itinerary)} className="min-w-0 flex-1 text-left"><span className="block truncate text-sm font-medium text-fg">{itinerary.name}</span><span className="block text-xs text-subtle">{itinerary.waypoints.length} stops · {new Date(itinerary.savedAt).toLocaleDateString()}</span></button>
-                    <button type="button" onClick={() => onDeleteItinerary(itinerary.id)} aria-label={'Delete saved trip ' + itinerary.name} className="rounded p-1 text-subtle hover:bg-strong hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => onDeleteItinerary(itinerary.id)} aria-label={'Delete saved trip ' + itinerary.name} className="rounded-sm p-1 text-subtle hover:bg-strong hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
                   </div>)}
                 </div>
               </div> : null}
@@ -576,7 +576,7 @@ export function SearchPanel({
                     type="button"
                     onClick={() => onSetRole(place.id, (place as SavedPlace).role === 'home' ? null : 'home')}
                     aria-label={`Set ${place.name} as home`}
-                    className={cn('rounded p-1.5 hover:bg-strong', (place as SavedPlace).role === 'home' ? 'text-emerald-300' : 'text-subtle')}
+                    className={cn('rounded-sm p-1.5 hover:bg-strong', (place as SavedPlace).role === 'home' ? 'text-emerald-300' : 'text-subtle')}
                   >
                     <Home className="h-3.5 w-3.5" />
                   </button>
@@ -584,7 +584,7 @@ export function SearchPanel({
                     type="button"
                     onClick={() => onSetRole(place.id, (place as SavedPlace).role === 'work' ? null : 'work')}
                     aria-label={`Set ${place.name} as work`}
-                    className={cn('rounded p-1.5 hover:bg-strong', (place as SavedPlace).role === 'work' ? 'text-sky-300' : 'text-subtle')}
+                    className={cn('rounded-sm p-1.5 hover:bg-strong', (place as SavedPlace).role === 'work' ? 'text-sky-300' : 'text-subtle')}
                   >
                     <Briefcase className="h-3.5 w-3.5" />
                   </button>
@@ -592,7 +592,7 @@ export function SearchPanel({
                     type="button"
                     onClick={() => onToggleSaved(place)}
                     aria-label={`Remove ${place.name}`}
-                    className="rounded p-1.5 text-subtle hover:bg-strong hover:text-rose-300"
+                    className="rounded-sm p-1.5 text-subtle hover:bg-strong hover:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

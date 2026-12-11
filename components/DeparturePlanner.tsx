@@ -50,7 +50,7 @@ export function DeparturePlanner({ travelSeconds, target, onChange }: Props) {
             type="time"
             value={target}
             onChange={(event) => onChange(event.target.value || null)}
-            className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm tabular-nums text-fg outline-none focus:border-sky-400"
+            className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm tabular-nums text-fg outline-hidden focus:border-sky-400"
           />
         </label>
 
