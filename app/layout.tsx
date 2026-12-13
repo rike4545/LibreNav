@@ -48,6 +48,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // The bootstrap script sets data-theme before React sees the DOM, which is
     // exactly the mismatch suppressHydrationWarning is for.
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* The first map style and its tiles come from here; opening the connection early shaves a round trip off the first paint of the map. */}
+        <link rel="preconnect" href="https://tiles.openfreemap.org" crossOrigin="" />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <ThemeSync />
