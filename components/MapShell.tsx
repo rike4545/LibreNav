@@ -1595,26 +1595,26 @@ export function MapShell() {
             <div className="pointer-events-auto flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 shadow-panel">
               <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
               <span className="hidden text-sm font-semibold sm:inline">{appEnv.appName}</span>
-              {geoDenied ? <span className="hidden text-xs text-amber-400 sm:inline">GPS off</span> : null}
+              {geoDenied ? <span className="hidden text-xs text-amber-800 dark:text-amber-400 sm:inline">GPS off</span> : null}
               {recording ? (
-                <span className="flex shrink-0 items-center gap-1.5 text-xs text-rose-300">
+                <span className="flex shrink-0 items-center gap-1.5 text-xs text-rose-700 dark:text-rose-300">
                   <span className="h-2 w-2 motion-safe:animate-pulse rounded-full bg-rose-400" />
                   {track.length ? formatDistanceKm(trackDistanceKm(track), preferences.imperial) : 'REC'}
                 </span>
               ) : null}
               {trafficUnavailable ? (
-                <span role="status" aria-live="polite" className="truncate text-xs text-amber-300" title="Live traffic could not be refreshed; the last successful data is retained.">Traffic unavailable</span>
+                <span role="status" aria-live="polite" className="truncate text-xs text-amber-800 dark:text-amber-300" title="Live traffic could not be refreshed; the last successful data is retained.">Traffic unavailable</span>
               ) : null}
               {trafficThrottled ? (
-                <span className="truncate text-xs text-amber-300" title="Live traffic quota reached; pausing requests.">
+                <span className="truncate text-xs text-amber-800 dark:text-amber-300" title="Live traffic quota reached; pausing requests.">
                   Traffic paused
                 </span>
               ) : null}
               {(speedLimitsUnavailable || camerasUnavailable) ? (
-                <span role="status" aria-live="polite" className="truncate text-xs text-amber-300" title="Some OpenStreetMap road data could not be loaded.">Road data limited</span>
+                <span role="status" aria-live="polite" className="truncate text-xs text-amber-800 dark:text-amber-300" title="Some OpenStreetMap road data could not be loaded.">Road data limited</span>
               ) : null}
               {chargerError && preferences.showChargers ? (
-                <span className="truncate text-xs text-amber-300" title="Every Overpass mirror failed to respond.">
+                <span className="truncate text-xs text-amber-800 dark:text-amber-300" title="Every Overpass mirror failed to respond.">
                   Chargers unavailable
                 </span>
               ) : null}
