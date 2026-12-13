@@ -31,6 +31,11 @@ export type DeparturePlan = {
  * correct across a daylight-saving boundary.
  */
 export function planDeparture(targetClock: string, travelSeconds: number, now = Date.now()): DeparturePlan | null {
+  // A missing or NaN duration from the routing service would otherwise produce
+  // a plan with NaN times that renders as "Invalid Date" or a bogus countdown.
+  if (!Number.isFinite(travelSeconds) || travelSeconds < 0) return null;
+  if (!Number.isFinite(now)) return null;
+
   const match = targetClock.match(/^(\d{1,2}):(\d{2})$/);
   if (!match) return null;
 

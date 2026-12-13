@@ -46,6 +46,15 @@ ${segments}
 `;
 }
 
+/**
+ * Filesystem-safe download name. Names made only of punctuation or whitespace
+ * fall back to a fixed word rather than producing "-.gpx".
+ */
+export function gpxFileName(name: string, fallback = 'librenav'): string {
+  const slug = name.trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+  return `${slug || fallback}.gpx`;
+}
+
 export function downloadGpx(points: TrackPoint[], name: string) {
   if (typeof window === 'undefined' || !points.length) return;
 
@@ -53,7 +62,7 @@ export function downloadGpx(points: TrackPoint[], name: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${name.replace(/[^\w.-]+/g, '-').toLowerCase()}.gpx`;
+  link.download = gpxFileName(name, 'track');
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -104,7 +113,7 @@ export function downloadRouteGpx(route: RouteResponse, waypoints: Waypoint[], na
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${name.replace(/[^\w.-]+/g, '-').toLowerCase()}.gpx`;
+  link.download = gpxFileName(name, 'route');
   document.body.appendChild(link);
   link.click();
   link.remove();
