@@ -237,7 +237,7 @@ export function SearchPanel({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => onOpenChange(true)}
-          placeholder="Search places, addresses, coordinates, or Plus Codes"
+          placeholder="Search places or coordinates"
           aria-label="Search for a destination"
           className="w-full border-0 bg-transparent text-base text-fg outline-hidden placeholder:text-subtle"
         />
