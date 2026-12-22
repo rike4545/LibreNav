@@ -309,6 +309,15 @@ body {
   filter: invert(1);
 }
 
+/*
+ * Keyboard focus on the zoom and compass buttons. MapLibre draws its own ring
+ * in a fixed #0096ff, which is not the accent used for every other control.
+ * Scoped like the rules above so it outranks MapLibre's focus-visible rule.
+ */
+.maplibregl-map .maplibregl-control-container .maplibregl-ctrl-group button:focus-visible {
+  box-shadow: 0 0 0 2px rgb(var(--accent-fg));
+}
+
 /* The scale bar reads as black-on-black without this. */
 .maplibregl-map .maplibregl-control-container .maplibregl-ctrl-scale {
   background: rgb(var(--surface) / 0.88);
