@@ -15,6 +15,16 @@ Scope: source-level review and automated regression contracts for search, route 
 - Toasts and service status messages are exposed to assistive technology.
 - Automated source-contract tests cover the dialog/focus hooks, status announcements, and reduced-motion styles.
 
+## Automated browser checks
+
+Run against the production build in headless Chromium. These support, but do not replace, the manual checklist below.
+
+- No horizontal page overflow at 320, 390 and 1280 CSS pixels (scroll width equals client width).
+- Every visible button, link and input on first load has an accessible name.
+- Tab order from the page start reaches the map controls, the header actions, the search field and the category chips, each with a visible focus ring.
+- Map zoom and compass buttons draw their focus ring in the app's accent colour in both themes (`app/globals.css`).
+- Opening Settings from the keyboard moves focus into the dialog; Escape closes it and returns focus to the Settings button.
+
 ## Manual verification checklist
 
 These checks require an actual browser and assistive technology. They have **not** been marked complete by source inspection alone:
