@@ -7,7 +7,7 @@ import {
   AlertTriangle,
   BadgePercent,
   Check,
-  Copy,
+  ChevronDown,
   Layers,
   Loader2,
   LocateFixed,
@@ -20,7 +20,8 @@ import {
   ShieldAlert,
   Square,
   Star,
-  XCircle,
+  Share2,
+  X,
   Zap
 } from 'lucide-react';
 import Link from 'next/link';
@@ -278,6 +279,8 @@ export function MapShell() {
   // Start collapsed so the map is unobstructed on open; the search field
   // stays visible, everything else is one tap away.
   const [panelOpen, setPanelOpen] = useState(false);
+  /** Turn preview, arrival weather and range. Closed so the trip leaves the map visible. */
+  const [tripDetailsOpen, setTripDetailsOpen] = useState(false);
   /** Finger offset while the sheet is being dragged, and whether it still is. */
   const [sheetDrag, setSheetDrag] = useState({ y: 0, active: false });
   const sheetDragRef = useRef<{ startY: number; moved: boolean } | null>(null);
@@ -1522,6 +1525,51 @@ export function MapShell() {
     // the deps while still sending the current figure.
   }, [embed, route, waypoints.length]);
 
+  const hasTripTags =
+    (trafficDelay?.seconds ?? 0) > 60 ||
+    Boolean(weather?.caution) ||
+    Boolean(activeRouteSummary?.hasToll) ||
+    Boolean(activeRouteSummary?.hasFerry) ||
+    waypoints.length > 2;
+
+  const mapActions = (
+    <>
+      <IconButton label="Recenter" onClick={() => setRecenterToken((token) => token + 1)}>
+        <LocateFixed className="h-4 w-4" />
+      </IconButton>
+      {route ? (
+        <IconButton label="Fit route" onClick={() => setFitRouteToken((token) => token + 1)}>
+          <RouteIcon className="h-4 w-4" />
+        </IconButton>
+      ) : null}
+      {destination ? (
+        <IconButton
+          label="Save"
+          onClick={() =>
+            setSaved(
+              toggleSavedPlace({
+                id: destination.id,
+                name: destination.name,
+                label: destination.label,
+                coordinate: destination.coordinate
+              })
+            )
+          }
+        >
+          <Star className={cn('h-4 w-4', saved.some((item) => item.id === destination.id) && 'fill-current text-yellow-300')} />
+        </IconButton>
+      ) : null}
+      {waypoints.length > 1 ? (
+        <IconButton label={copied ? 'Copied' : 'Share'} onClick={() => void handleShare()}>
+          {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Share2 className="h-4 w-4" />}
+        </IconButton>
+      ) : null}
+      <IconButton label="Report" onClick={() => setReportOpen(true)}>
+        <ShieldAlert className="h-4 w-4" />
+      </IconButton>
+    </>
+  );
+
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-surface text-fg">
       {prefsReady ? (
@@ -1562,7 +1610,6 @@ export function MapShell() {
           nextStop={waypoints.find((point, index) => index > 0 && index < waypoints.length - 1 && !completedStopsRef.current.has(point.id))?.name ?? destination?.name}
           route={route}
           progress={progress}
-          userPosition={userPosition}
           imperial={preferences.imperial}
           voiceOn={preferences.voiceGuidance}
           rerouting={rerouting}
@@ -1620,21 +1667,23 @@ export function MapShell() {
               ) : null}
             </div>
 
-            <div className="pointer-events-auto flex shrink-0 flex-nowrap items-center justify-end gap-1.5">
+            {/* One shared surface: five separate bordered, shadowed discs read as
+                heavier than the map they sat on. */}
+            <div className="pointer-events-auto flex shrink-0 items-center rounded-full border border-line bg-surface shadow-panel">
               <a
                 href="https://buymeacoffee.com/myevcompanionapp"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Support this project"
                 title="Support this project"
-                className="rounded-full border border-amber-400/40 bg-amber-500/15 p-2.5 text-amber-800 shadow-panel dark:text-amber-200 backdrop-blur-sm transition hover:bg-amber-500/25"
+                className="flex h-9 w-9 items-center justify-center rounded-full transition text-amber-800 hover:bg-amber-500/25 dark:text-amber-200"
               >
                 <Coffee className="h-4 w-4" />
               </a>
               <Link
                 href="/discounts"
                 aria-label="Discounts"
-                className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-panel transition hover:bg-strong"
+                className="flex h-9 w-9 items-center justify-center rounded-full transition text-muted hover:bg-strong"
               >
                 <BadgePercent className="h-4 w-4" />
               </Link>
@@ -1644,10 +1693,10 @@ export function MapShell() {
                 aria-label={recording ? 'Stop recording and export GPX' : 'Record GPS track'}
                 title={recording ? 'Stop and export GPX' : 'Record GPS track'}
                 className={cn(
-                  'rounded-full border p-2 shadow-panel transition sm:p-2.5',
+                  'flex h-9 w-9 items-center justify-center rounded-full transition',
                   recording
-                    ? 'border-rose-400/60 bg-rose-500/25 text-rose-700 hover:bg-rose-500/35 dark:text-rose-200'
-                    : 'border-line bg-surface/95 text-muted hover:bg-strong'
+                    ? 'bg-rose-500/25 text-rose-700 hover:bg-rose-500/35 dark:text-rose-200'
+                    : 'text-muted hover:bg-strong'
                 )}
               >
                 {recording ? <Square className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
@@ -1659,8 +1708,8 @@ export function MapShell() {
                 aria-haspopup="dialog"
                 aria-expanded={layersOpen}
                 className={cn(
-                  'rounded-full border p-2.5 shadow-panel transition',
-                  layersOpen ? 'border-sky-400/60 bg-sky-500/20 text-fg' : 'border-line bg-surface text-muted hover:bg-strong'
+                  'flex h-9 w-9 items-center justify-center rounded-full transition',
+                  layersOpen ? 'bg-sky-500/20 text-fg' : 'text-muted hover:bg-strong'
                 )}
               >
                 <Layers className="h-4 w-4" />
@@ -1669,7 +1718,7 @@ export function MapShell() {
                 type="button"
                 onClick={() => setSettingsOpen(true)}
                 aria-label="Settings"
-                className="rounded-full border border-line bg-surface p-2.5 text-muted shadow-panel transition hover:bg-strong"
+                className="flex h-9 w-9 items-center justify-center rounded-full transition text-muted hover:bg-strong"
               >
                 <Settings2 className="h-4 w-4" />
               </button>
@@ -1774,7 +1823,7 @@ export function MapShell() {
       {!navActive && !selectedCharger && !reportOpen ? (
         <div className="safe-x absolute inset-x-0 bottom-(--map-floor) z-20">
           <div
-            className="sheet-max mx-auto w-[min(60rem,100%)] rounded-[1.75rem] border border-line bg-surface shadow-panel"
+            className="sheet-max sheet-dock @container mx-auto w-[min(40rem,100%)] rounded-2xl border border-line bg-surface shadow-panel"
             style={{
               transform: sheetDrag.y ? `translateY(${sheetDrag.y}px)` : undefined,
               // No transition mid-drag or the sheet lags the finger; the snap
@@ -1793,7 +1842,7 @@ export function MapShell() {
               aria-expanded={panelOpen}
               // touch-none keeps the browser from claiming the gesture as a
               // page scroll before the pointer handlers ever see it.
-              className="group flex shrink-0 touch-none justify-center py-2.5"
+              className="group relative z-10 -mb-1.5 flex h-6 shrink-0 touch-none justify-center pt-1.5"
             >
               <span className="h-1 w-9 rounded-full bg-line transition group-hover:bg-subtle" />
             </button>
@@ -1843,7 +1892,7 @@ export function MapShell() {
               <button
                 type="button"
                 onClick={() => setPanelOpen(false)}
-                className="flex w-full items-center justify-between gap-3 border-t border-line px-4 py-3 text-left transition hover:bg-raised"
+                className="flex w-full items-center justify-between gap-3 border-t border-line px-4 py-2 text-left transition hover:bg-raised"
               >
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold text-fg">{destination.name}</span>
@@ -1858,11 +1907,11 @@ export function MapShell() {
 
             <div
               className={cn(
-                'sheet-scroll border-t border-line p-4',
+                'sheet-scroll border-t border-line px-3 py-2.5 sm:px-4',
                 (panelOpen && route) || (!route && !panelOpen && !routeLoading && !routeError) ? 'hidden' : ''
               )}
             >
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
                 {routeLoading ? (
                   <div className="flex items-center gap-2 text-muted">
@@ -1876,106 +1925,37 @@ export function MapShell() {
                   </div>
                 ) : activeRouteSummary && destination ? (
                   <>
-                    <div className="truncate text-lg font-semibold text-fg">{destination.name}</div>
-                    {destinationPlusCode ? (
-                      <button
-                        type="button"
-                        onClick={() => void handleCopyPlusCode()}
-                        title="Copy Plus Code"
-                        className="mt-0.5 font-mono text-xs tracking-tight text-subtle transition hover:text-accent"
-                      >
-                        {destinationPlusCode}
-                      </button>
-                    ) : null}
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                      <span className="text-2xl font-semibold tabular-nums text-fg">
+                    <div className="truncate text-sm font-medium text-muted">{destination.name}</div>
+                    <div className="flex flex-wrap items-baseline gap-x-2 text-sm text-subtle">
+                      <span className="text-xl font-semibold tabular-nums text-fg">
                         {formatDurationMin(activeRouteSummary.durationMin)}
                       </span>
-                      <span className="text-subtle">
-                        {formatDistanceKm(activeRouteSummary.distanceKm, preferences.imperial)}
-                      </span>
-                      <span className="text-subtle">
+                      <span>{formatDistanceKm(activeRouteSummary.distanceKm, preferences.imperial)}</span>
+                      <span>
                         arrive {formatEtaClock(activeRouteSummary.durationMin * 60 + (trafficDelay?.seconds ?? 0))}
                       </span>
-                      {trafficDelay && trafficDelay.seconds > 60 ? (
-                        <Tag tone="amber">
-                          +{Math.round(trafficDelay.seconds / 60)} min traffic
-                        </Tag>
-                      ) : null}
-                      {activeRouteSummary.hasToll ? <Tag tone="amber">Tolls</Tag> : null}
-                      {activeRouteSummary.hasFerry ? <Tag tone="sky">Ferry</Tag> : null}
-                      {waypoints.length > 2 ? (
-                        <Tag tone="slate">
-                          {waypoints.length - 2} stop{waypoints.length > 3 ? 's' : ''}
-                        </Tag>
-                      ) : null}
-                      {!targetArrival ? (
-                        <DeparturePlanner
-                          travelSeconds={travelSeconds}
-                          target={targetArrival}
-                          onChange={setTargetArrival}
-                        />
-                      ) : null}
                     </div>
                   </>
                 ) : (
                   // The search field directly above already asks the question,
                   // so this stays a quiet hint rather than a second headline.
-                  <div className="text-sm text-subtle">
+                  <div className="text-xs text-subtle">
                     Tap a charger or long-press the map to drop a destination.
                   </div>
                 )}
               </div>
 
-              <div className="-mx-1 flex w-full items-center gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0">
-                <IconButton label="Recenter" onClick={() => setRecenterToken((token) => token + 1)}>
-                  <LocateFixed className="h-4 w-4" />
-                </IconButton>
-                {route ? (
-                  <IconButton label="Fit route" onClick={() => setFitRouteToken((token) => token + 1)}>
-                    <RouteIcon className="h-4 w-4" />
-                  </IconButton>
-                ) : null}
-                {destination ? (
-                  <IconButton
-                    label="Save"
-                    onClick={() =>
-                      setSaved(
-                        toggleSavedPlace({
-                          id: destination.id,
-                          name: destination.name,
-                          label: destination.label,
-                          coordinate: destination.coordinate
-                        })
-                      )
-                    }
-                  >
-                    <Star
-                      className={cn('h-4 w-4', saved.some((item) => item.id === destination.id) && 'fill-current text-yellow-300')}
-                    />
-                  </IconButton>
-                ) : null}
-                {waypoints.length > 1 ? (
-                  <IconButton label={copied ? 'Copied' : 'Share'} onClick={() => void handleShare()}>
-                    {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-                  </IconButton>
-                ) : null}
-                <IconButton label="Report" onClick={() => setReportOpen(true)}>
-                  <ShieldAlert className="h-4 w-4" />
-                </IconButton>
-
-              </div>
-
               {route || waypoints.length > 1 ? (
-                <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
+                <div className="flex shrink-0 items-center gap-2">
                   {waypoints.length > 1 ? (
                     <button
                       type="button"
                       onClick={clearRoute}
-                      className="flex items-center justify-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-rose-500/25"
+                      aria-label="Cancel route"
+                      title="Cancel route"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:bg-rose-500/15 hover:text-rose-700 dark:hover:text-rose-200"
                     >
-                      <XCircle className="h-4 w-4" />
-                      Cancel
+                      <X className="h-5 w-5" />
                     </button>
                   ) : null}
 
@@ -1983,15 +1963,34 @@ export function MapShell() {
                     <button
                       type="button"
                       onClick={toggleNavigation}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-full bg-sky-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-sky-400 sm:flex-initial"
+                      className="flex h-11 items-center justify-center gap-2 rounded-full bg-sky-500 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-400"
                     >
                       <Navigation className="h-4 w-4" />
                       Start
                     </button>
                   ) : null}
                 </div>
-              ) : null}
+              ) : (
+                <div className="flex shrink-0 items-center">{mapActions}</div>
+              )}
             </div>
+
+            {/* Anything that changes the decision to set off stays out of Details. */}
+            {activeRouteSummary && destination && !routeLoading && !routeError && hasTripTags ? (
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {trafficDelay && trafficDelay.seconds > 60 ? (
+                  <Tag tone="amber">+{Math.round(trafficDelay.seconds / 60)} min traffic</Tag>
+                ) : null}
+                {weather?.caution ? <Tag tone="amber">{weather.caution}</Tag> : null}
+                {activeRouteSummary.hasToll ? <Tag tone="amber">Tolls</Tag> : null}
+                {activeRouteSummary.hasFerry ? <Tag tone="sky">Ferry</Tag> : null}
+                {waypoints.length > 2 ? (
+                  <Tag tone="slate">
+                    {waypoints.length - 2} stop{waypoints.length > 3 ? 's' : ''}
+                  </Tag>
+                ) : null}
+              </div>
+            ) : null}
 
             {/* Full sheet width — inside the info column it wrapped to two lines. */}
             {targetArrival && activeRouteSummary && destination ? (
@@ -1999,7 +1998,7 @@ export function MapShell() {
             ) : null}
 
             {route && route.alternatives.length ? (
-              <div className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              <div className="no-scrollbar -mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 @xl:mx-0 @xl:flex-wrap @xl:overflow-visible @xl:px-0">
                 <AlternateChip active={activeAlternativeId === null} onClick={() => setActiveAlternativeId(null)}>
                   Fastest · {formatDurationMin(route.summary.durationMin)}
                 </AlternateChip>
@@ -2015,11 +2014,46 @@ export function MapShell() {
               </div>
             ) : null}
 
-            {route ? (
-              <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_15rem_15rem]">
-                {/* minmax(0,…) lets the turn list shrink; a bare 1fr floors at its
-                    longest instruction and pushes the range card off-panel. */}
-                <div className="rounded-2xl border border-line bg-raised p-3">
+            {route || waypoints.length > 1 ? (
+              <div className="-mx-1.5 mt-1.5 flex items-center justify-between">
+                <div className="flex items-center">{mapActions}</div>
+                {route ? (
+                  <button
+                    type="button"
+                    onClick={() => setTripDetailsOpen((open) => !open)}
+                    aria-expanded={tripDetailsOpen}
+                    className="flex h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-accent transition hover:bg-strong"
+                  >
+                    Details
+                    <ChevronDown className={cn('h-4 w-4 transition', tripDetailsOpen && 'rotate-180')} />
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+
+            {route && tripDetailsOpen && (destinationPlusCode || !targetArrival) ? (
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                {!targetArrival ? (
+                  <DeparturePlanner travelSeconds={travelSeconds} target={targetArrival} onChange={setTargetArrival} />
+                ) : null}
+                {destinationPlusCode ? (
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyPlusCode()}
+                    title="Copy Plus Code"
+                    className="py-1.5 font-mono text-xs tracking-tight text-subtle transition hover:text-accent"
+                  >
+                    {destinationPlusCode}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+
+            {/* A trip the battery cannot finish shows its card without being asked. */}
+            {route && (tripDetailsOpen || (range && !range.reachable)) ? (
+              <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 @xl:grid-cols-2">
+                {tripDetailsOpen ? (
+                <div className="rounded-xl border border-line bg-raised p-3 @xl:col-span-2">
                   <div className="text-xs font-semibold text-subtle">First turns</div>
                   <div className="mt-2 space-y-1.5">
                     {route.maneuvers.slice(0, 3).map((maneuver, index) => (
@@ -2033,14 +2067,15 @@ export function MapShell() {
                     ))}
                   </div>
                 </div>
+                ) : null}
 
-                {weatherUnavailable && !weather ? (
-              <p role="status" aria-live="polite" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-fg">Arrival weather is unavailable. Route guidance remains available without the forecast.</p>
-            ) : null}
-            {weather ? (
+                {tripDetailsOpen && weatherUnavailable && !weather ? (
+                  <p role="status" aria-live="polite" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-fg">Arrival weather is unavailable. Route guidance remains available without the forecast.</p>
+                ) : null}
+                {tripDetailsOpen && weather ? (
                   <div
                     className={cn(
-                      'rounded-2xl border p-3',
+                      'rounded-xl border p-3',
                       weather.caution ? 'border-amber-500/40 bg-amber-500/10' : 'border-line bg-raised'
                     )}
                   >
@@ -2073,7 +2108,7 @@ export function MapShell() {
                 {range ? (
                   <div
                     className={cn(
-                      'rounded-2xl border p-3',
+                      'rounded-xl border p-3',
                       range.reachable ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'
                     )}
                   >
@@ -2152,10 +2187,11 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-raised px-3 py-2 text-xs font-medium text-muted transition hover:bg-strong sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm"
+      className="flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-2 text-xs font-medium text-muted transition hover:bg-strong"
     >
       {children}
-      <span>{label}</span>
+      {/* Icons alone on a phone, where five labels ran off the edge of the sheet. */}
+      <span className="hidden @xl:inline">{label}</span>
     </button>
   );
 }

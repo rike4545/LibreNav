@@ -184,10 +184,10 @@ body {
 
   /*
    * Where map chrome — scale bar, zoom buttons — sits above the bottom sheet.
-   * The collapsed sheet stands 50px tall, the same on a phone as on a desktop,
-   * so this clears it by about 14px.
+   * The collapsed sheet stands about 60px tall, the same on a phone as on a
+   * desktop, so this clears it by about 12px.
    */
-  --map-chrome-bottom: calc(var(--map-floor) + 4rem);
+  --map-chrome-bottom: calc(var(--map-floor) + 4.5rem);
 }
 
 /*
@@ -214,6 +214,17 @@ body {
       62dvh,
       calc(100dvh - var(--kb) - env(safe-area-inset-top) - var(--credit-strip) - 3.5rem)
     );
+  }
+}
+
+/*
+ * A phone on its side has width to spare and no height, so the sheet stands
+ * beside the map there instead of across it.
+ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .sheet-dock {
+    width: min(24rem, 50%);
+    margin-inline: 0;
   }
 }
 
@@ -264,7 +275,7 @@ body {
 /*
  * Clear of the bottom sheet, and of the credit line below it.
  *
- * The collapsed sheet is 50px tall, and the same on a phone as on a desktop.
+ * The collapsed sheet is about 60px tall, and the same on a phone as on a desktop.
  * The old 13rem/9rem offsets were guesses at that height and overshot it by
  * 160px and 86px, which left the zoom buttons stranded in the middle of the
  * map instead of sitting against its edge. One offset covers every corner now,
