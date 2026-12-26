@@ -63,7 +63,7 @@ function OverlayToggle({ row, on, onToggle }: { row: OverlayRow; on: boolean; on
       aria-label={row.label}
       onClick={onToggle}
       className={cn(
-        'flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition',
+        'flex w-full items-center gap-3 rounded-xl border px-3 py-1.5 text-left transition',
         on && !blocked ? 'border-sky-400/50 bg-sky-500/10' : 'border-line bg-raised hover:bg-strong'
       )}
     >
@@ -153,9 +153,9 @@ export function LayersSheet({
           aria-modal="true"
           aria-label="Layers"
           tabIndex={-1}
-          className="sheet-max mx-auto w-[min(60rem,100%)] rounded-[1.75rem] border border-line bg-surface shadow-panel"
+          className="sheet-max mx-auto w-[min(40rem,100%)] rounded-2xl border border-line bg-surface shadow-panel"
         >
-          <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-4">
+          <div className="flex items-center justify-between gap-3 px-4 py-2">
             <h2 className="text-xs font-semibold text-subtle">Layers</h2>
             <button
               type="button"
@@ -167,9 +167,9 @@ export function LayersSheet({
             </button>
           </div>
 
-          <div className="sheet-scroll border-t border-line p-4">
+          <div className="sheet-scroll border-t border-line px-4 py-3">
             <h3 className="mb-2 text-xs font-semibold text-subtle">Basemap</h3>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-3 gap-2">
               {styles.map((style) => {
                 const active = style.id === currentId;
                 // Picking "Minimal" in the dark gets you Dark Matter, so the
@@ -183,11 +183,11 @@ export function LayersSheet({
                     onClick={() => onSelect(style.id)}
                     aria-pressed={active}
                     className={cn(
-                      'flex flex-col overflow-hidden rounded-2xl border text-left transition',
+                      'flex flex-col overflow-hidden rounded-xl border text-left transition',
                       active ? 'border-sky-400 ring-2 ring-sky-400/30' : 'border-line hover:border-subtle'
                     )}
                   >
-                    <span className="relative block h-16 w-full">
+                    <span className="relative block h-11 w-full">
                       <StyleSwatch preview={preview} />
                       {active ? (
                         <span className="absolute right-1.5 top-1.5 rounded-full bg-sky-400 p-1 text-slate-950">
@@ -195,16 +195,16 @@ export function LayersSheet({
                         </span>
                       ) : null}
                     </span>
-                    <span className="flex flex-1 flex-col gap-0.5 bg-raised px-2.5 py-2">
+                    <span className="flex flex-1 flex-col gap-0.5 bg-raised px-2 py-1.5">
                       <span className="text-sm font-semibold text-fg">{style.label}</span>
-                      <span className="text-xs leading-snug text-subtle">{style.hint}</span>
+                      <span className="hidden text-xs leading-snug text-subtle sm:block">{style.hint}</span>
                     </span>
                   </button>
                 );
               })}
             </div>
 
-            <h3 className="mb-2 mt-5 text-xs font-semibold text-subtle">Overlays</h3>
+            <h3 className="mb-2 mt-3 text-xs font-semibold text-subtle">Overlays</h3>
             <div className="grid gap-2 sm:grid-cols-2">
               {overlays.map((row) => (
                 <OverlayToggle
@@ -227,7 +227,7 @@ export function LayersSheet({
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="mt-5 flex w-full items-center gap-2.5 rounded-xl border border-line bg-raised px-3 py-2.5 text-left transition hover:bg-strong"
+                className="mt-3 flex w-full items-center gap-2.5 rounded-xl border border-line bg-raised px-3 py-2.5 text-left transition hover:bg-strong"
               >
                 <KeyRound className="h-4 w-4 shrink-0 text-subtle" />
                 <span className="min-w-0 flex-1 text-xs text-muted">
