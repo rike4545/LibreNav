@@ -229,9 +229,11 @@ export function SearchPanel({
   }
 
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden">
+    // Collapsed, this is only the search field, which must never be squeezed by
+    // the trip below it: as a shrinkable flex child it was cut in half.
+    <div className={cn('flex flex-col overflow-hidden', open || results.length ? 'min-h-0' : 'shrink-0')}>
       {/* Pinned: whatever else has to give, the field being typed into stays. */}
-      <div className="flex shrink-0 items-center gap-2 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-inset focus-within:ring-sky-400">
+      <div className="flex shrink-0 items-center gap-2 rounded-xl px-4 pb-2.5 pt-1.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-sky-400">
         <Search className="h-4 w-4 shrink-0 text-subtle" />
         <input
           value={query}
@@ -306,8 +308,8 @@ export function SearchPanel({
       ) : null}
 
       {open ? (
-        <div className="max-h-[min(45vh,26rem)] min-h-0 overflow-y-auto border-t border-line px-4 py-3">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="max-h-[min(45vh,26rem)] min-h-0 overflow-y-auto border-t border-line px-4 py-2.5">
+          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 @xl:mx-0 @xl:flex-wrap @xl:overflow-visible @xl:px-0">
             {PLACE_CATEGORIES.map((category) => (
               <button
                 key={category.id}
@@ -315,7 +317,7 @@ export function SearchPanel({
                 onClick={() => onCategorySelect(activeCategory === category.id ? null : category.id, false)}
                 aria-pressed={activeCategory === category.id}
                 className={cn(
-                  'flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition',
+                  'flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition',
                   activeCategory === category.id
                     ? 'border-purple-400 bg-purple-500/25 text-fg'
                     : 'border-line bg-raised text-muted hover:bg-strong'
@@ -377,7 +379,7 @@ export function SearchPanel({
           ) : null}
 
           {waypoints.length > 0 ? (
-            <section className="mt-4">
+            <section className="mt-3">
               <SectionHeading>
                 Trip ({waypoints.length} {waypoints.length === 1 ? 'stop' : 'stops'})
               </SectionHeading>
@@ -458,12 +460,12 @@ export function SearchPanel({
             </section>
           ) : null}
 
-          <section className="mt-4">
+          <section className="mt-1">
             <button
               type="button"
               onClick={() => setShowOptions((value) => !value)}
               aria-expanded={showOptions}
-              className="flex w-full items-center justify-between text-xs font-semibold text-subtle hover:text-muted"
+              className="flex w-full items-center justify-between py-2 text-xs font-semibold text-muted hover:text-fg"
             >
               <span className="flex items-center gap-2">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -505,12 +507,12 @@ export function SearchPanel({
           </section>
 
           {showLoops ? (
-          <section className="mt-4 rounded-2xl border border-line bg-raised p-3">
+          <section>
             <button
               type="button"
               onClick={() => setLoopOpen((value) => !value)}
               aria-expanded={loopOpen}
-              className="flex w-full items-center justify-between gap-2 text-xs font-semibold text-muted"
+              className="flex w-full items-center justify-between py-2 text-xs font-semibold text-muted hover:text-fg"
             >
               <span className="flex items-center gap-2">
                 <RefreshCw className="h-3.5 w-3.5" />
@@ -520,7 +522,7 @@ export function SearchPanel({
             </button>
             {loopOpen ? (
             <>
-            <p className="mt-1.5 text-xs text-subtle">
+            <p className="text-xs text-subtle">
               A loop from here and back — for a drive out, a meet, or a Sunday run.
             </p>
             <div className="mt-2.5 flex items-center gap-2">
@@ -556,13 +558,13 @@ export function SearchPanel({
           ) : null}
 
           {home || work ? (
-            <section className="mt-4 grid grid-cols-2 gap-2">
+            <section className="mt-1.5 grid grid-cols-2 gap-2">
               {home ? <RoleButton icon={<Home className="h-4 w-4" />} place={home} onClick={() => onSetDestination(home)} /> : <div />}
               {work ? <RoleButton icon={<Briefcase className="h-4 w-4" />} place={work} onClick={() => onSetDestination(work)} /> : null}
             </section>
           ) : null}
 
-          <section className="mt-4">
+          <section className="mt-3">
             <SectionHeading>Saved places</SectionHeading>
             <PlaceList
               items={saved}
@@ -601,7 +603,7 @@ export function SearchPanel({
             />
           </section>
 
-          <section className="mt-4">
+          <section className="mt-3">
             <div className="flex items-center justify-between">
               <SectionHeading>Recent</SectionHeading>
               {recents.length ? (
@@ -650,13 +652,12 @@ function RoleButton({ icon, place, onClick }: { icon: ReactNode; place: SavedPla
     <button
       type="button"
       onClick={onClick}
-      className="flex items-center gap-2 rounded-xl border border-line bg-raised px-3 py-2.5 text-left transition hover:bg-strong"
+      className="flex min-w-0 items-center gap-2 rounded-xl bg-raised px-3 py-2 text-left transition hover:bg-strong"
     >
-      <span className="text-sky-300">{icon}</span>
-      <span className="min-w-0">
-        <span className="block truncate text-sm font-medium text-fg">{place.name}</span>
-        <span className="block text-xs text-subtle">{place.role}</span>
-      </span>
+      {/* The icon carries the role; "Home / home" said it twice. */}
+      <span className="shrink-0 text-sky-700 dark:text-sky-300">{icon}</span>
+      <span className="truncate text-sm font-medium text-fg">{place.name}</span>
+      <span className="sr-only">({place.role})</span>
     </button>
   );
 }
@@ -686,7 +687,7 @@ function PlaceList({
     <div className="mt-2 space-y-1">
       {items.slice(0, 8).map((item) => (
         <div key={item.id} className="flex items-center gap-1 rounded-xl hover:bg-strong">
-          <button type="button" onClick={() => onSelect(item)} className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 text-left">
+          <button type="button" onClick={() => onSelect(item)} className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left">
             {icon ?? <Star className="h-4 w-4 shrink-0 fill-current text-yellow-400/80" />}
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm text-fg">{item.name}</span>

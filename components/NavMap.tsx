@@ -907,7 +907,15 @@ export function NavMap({
     if (!map || !route || fitRouteToken === 0) return;
     const bounds = boundsOf(route.coordinates);
     if (bounds) {
-      map.fitBounds(bounds as LngLatBoundsLike, { padding: { top: 120, bottom: 320, left: 80, right: 80 }, duration: 900 });
+      // Sideways on a phone the sheet docks to the left, so the free map is beside
+      // it. The upright padding is also taller than that whole screen, and
+      // MapLibre declines a fit that cannot satisfy its padding.
+      const { clientWidth, clientHeight } = map.getContainer();
+      const docked = clientHeight <= 500 && clientWidth > clientHeight;
+      const padding = docked
+        ? { top: 70, bottom: 50, left: Math.min(clientWidth * 0.5, 420), right: 70 }
+        : { top: 90, bottom: Math.min(clientHeight * 0.4, 290), left: 60, right: 60 };
+      map.fitBounds(bounds as LngLatBoundsLike, { padding, duration: 900 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitRouteToken]);

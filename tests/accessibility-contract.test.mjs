@@ -42,3 +42,16 @@ test('service failures and transient status messages are announced', async () =>
   assert.match(shell, /elevationUnavailable/);
   assert.match(shell, /weatherUnavailable/);
 });
+
+test('compact controls keep their names and the near-turn banner follows the theme', async () => {
+  const shell = await read('components/MapShell.tsx');
+  const nav = await read('components/NavPanel.tsx');
+  // Phone-width trip actions are icons only, so the name has to come from here.
+  assert.match(shell, /function IconButton[\s\S]*?aria-label=\{label\}/);
+  assert.match(shell, /aria-expanded=\{tripDetailsOpen\}/);
+  // An out-of-range trip must not wait behind the Details button.
+  assert.match(shell, /tripDetailsOpen \|\| \(range && !range\.reachable\)/);
+  // A dark banner under the light theme's dark text was unreadable.
+  assert.match(nav, /bg-sky-100[^']*dark:bg-sky-950/);
+  assert.match(nav, /line-clamp-2/);
+});

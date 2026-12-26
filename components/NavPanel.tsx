@@ -3,13 +3,12 @@
 import { AlertTriangle, Pause, Volume2, VolumeX, X } from 'lucide-react';
 import { ManeuverIcon } from '@/components/ManeuverIcon';
 import { NavProgress, formatDistanceM, formatDuration, formatEtaClock } from '@/lib/nav';
-import { cn, formatSpeed } from '@/lib/utils';
-import { RouteResponse, UserPosition } from '@/types/map';
+import { cn } from '@/lib/utils';
+import { RouteResponse } from '@/types/map';
 
 type Props = {
   route: RouteResponse;
   progress: NavProgress | null;
-  userPosition: UserPosition | null;
   imperial: boolean;
   voiceOn: boolean;
   rerouting: boolean;
@@ -18,13 +17,13 @@ type Props = {
   onStop: () => void;
   onCancel: () => void;
   /**
-   * Slotted below the stats so anything transient (a faster-route offer) joins
+   * Slotted below the card so anything transient (a faster-route offer) joins
    * the same vertical stack instead of being positioned over it by guesswork.
    */
   banner?: React.ReactNode;
 };
 
-export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rerouting, nextStop, onToggleVoice, onStop, onCancel, banner }: Props) {
+export function NavPanel({ route, progress, imperial, voiceOn, rerouting, nextStop, onToggleVoice, onStop, onCancel, banner }: Props) {
   const step = progress ? route.maneuvers[progress.stepIndex] : route.maneuvers[0];
   const next = progress ? route.maneuvers[progress.stepIndex + 1] : route.maneuvers[1];
   if (!step) return null;
@@ -34,18 +33,19 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
   const sign = step.sign;
 
   return (
-    <div className="safe-top safe-x pointer-events-none absolute inset-x-0 top-0 z-40 flex flex-col items-center gap-2 pb-3">
-      {/* Primary maneuver banner */}
+    <div className="safe-top safe-x pointer-events-none absolute inset-x-0 top-0 z-40 flex flex-col items-center gap-2 pb-3 [@media(max-height:500px)]:items-start">
+      {/* One card for the maneuver, the trip and its controls. As three stacked
+          pieces they covered 357px, which is all of a phone held sideways. */}
       <div
         className={cn(
-          'pointer-events-auto w-full max-w-2xl rounded-3xl border shadow-panel backdrop-blur-sm transition-colors',
-          imminent ? 'border-sky-400/60 bg-sky-950/95' : 'border-line bg-surface/95'
+          'pointer-events-auto w-full max-w-lg overflow-hidden rounded-2xl border shadow-panel transition-colors [@media(max-height:500px)]:max-w-sm',
+          imminent ? 'border-sky-500 bg-sky-100 dark:border-sky-400/60 dark:bg-sky-950' : 'border-line bg-surface'
         )}
       >
-        <div className="flex items-center gap-4 p-4">
+        <div className="flex items-center gap-3 px-3 py-2.5">
           <div
             className={cn(
-              'flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl transition-colors',
+              'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-colors',
               imminent ? 'bg-sky-400 text-slate-950' : 'bg-raised text-sky-700 dark:text-sky-300'
             )}
           >
@@ -54,10 +54,11 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
 
           <div className="min-w-0 flex-1">
             <div className="text-3xl font-semibold leading-none tabular-nums text-fg">{distance}</div>
-            <div className="mt-1.5 truncate text-base text-muted">{step.instruction}</div>
+            {/* Two lines, not one: truncating hid which road to take. */}
+            <div className="mt-1 line-clamp-2 text-base leading-snug text-fg">{step.instruction}</div>
 
             {sign ? (
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {sign.exitNumbers.map((exit) => (
                   <span key={exit} className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-fg">
                     Exit {exit}
@@ -71,15 +72,46 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
               </div>
             ) : null}
           </div>
+        </div>
 
-          <div className="flex shrink-0 flex-col gap-2">
+        {next ? (
+          <div className="flex items-center gap-2 px-3 pb-2 text-sm text-muted">
+            <span className="text-xs">Then</span>
+            <ManeuverIcon kind={next.kind} className="h-4 w-4 shrink-0" />
+            <span className="truncate">{next.streetNames[0] ?? next.instruction}</span>
+          </div>
+        ) : null}
+
+        <div className="flex items-center justify-between gap-3 border-t border-line py-1.5 pl-3 pr-1.5">
+          <div className="min-w-0">
+            {progress ? (
+              <div className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
+                <span className="text-base font-semibold text-fg">
+                  <span className="sr-only">Arrive </span>
+                  {formatEtaClock(progress.remainingSeconds)}
+                </span>
+                <span className="text-sm text-muted">
+                  {formatDuration(progress.remainingSeconds)} · {formatDistanceM(progress.remainingDistanceM, imperial)}
+                </span>
+              </div>
+            ) : null}
+            {nextStop ? (
+              <div className="truncate text-xs text-muted">
+                <span className="sr-only">Next stop: </span>
+                <span aria-hidden="true">to </span>
+                {nextStop}
+              </div>
+            ) : null}
+          </div>
+
+          <div className="flex shrink-0 items-center">
             <button
               type="button"
               onClick={onToggleVoice}
               aria-label={voiceOn ? 'Mute voice guidance' : 'Unmute voice guidance'}
-              className="rounded-full border border-line bg-raised p-2.5 text-muted transition hover:bg-strong"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition hover:bg-strong"
             >
-              {voiceOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5 text-subtle" />}
+              {voiceOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </button>
             {/* Two different intents: pause guidance but keep the route, or
                 drop the trip entirely. */}
@@ -88,7 +120,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
               onClick={onStop}
               aria-label="End guidance, keep route"
               title="End guidance"
-              className="rounded-full border border-line bg-raised p-2.5 text-muted transition hover:bg-strong"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition hover:bg-strong"
             >
               <Pause className="h-5 w-5" />
             </button>
@@ -97,20 +129,12 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
               onClick={onCancel}
               aria-label="Cancel route"
               title="Cancel route"
-              className="rounded-full border border-rose-500/40 bg-rose-500/20 p-2.5 text-rose-700 transition dark:text-rose-200 hover:bg-rose-500/30"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-200"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
         </div>
-
-        {next ? (
-          <div className="flex items-center gap-2.5 border-t border-line px-4 py-2.5 text-sm text-subtle">
-            <span className="text-xs">Then</span>
-            <ManeuverIcon kind={next.kind} className="h-4 w-4 shrink-0" />
-            <span className="truncate">{next.streetNames[0] ?? next.instruction}</span>
-          </div>
-        ) : null}
       </div>
 
       {rerouting ? (
@@ -120,39 +144,7 @@ export function NavPanel({ route, progress, userPosition, imperial, voiceOn, rer
         </div>
       ) : null}
 
-      {/* Trip status strip */}
-      {progress ? (
-        <div className="pointer-events-auto flex items-center gap-5 rounded-full border border-line bg-surface px-5 py-2.5 shadow-panel">
-          <Stat label="Arrive" value={formatEtaClock(progress.remainingSeconds)} />
-          <Divider />
-          <Stat label="Left" value={formatDuration(progress.remainingSeconds)} />
-          <Divider />
-          <Stat label="Distance" value={formatDistanceM(progress.remainingDistanceM, imperial)} />
-          {userPosition && userPosition.speedKmh > 2 ? (
-            <>
-              <Divider />
-              <Stat label="Speed" value={formatSpeed(userPosition.speedKmh, imperial)} />
-            </>
-          ) : null}
-        </div>
-      ) : null}
-
-      {nextStop ? <div className="pointer-events-auto max-w-2xl truncate rounded-full border border-line bg-surface/95 px-4 py-2 text-sm text-muted shadow-panel"><span className="mr-2 text-xs font-semibold text-subtle">Next stop</span><span className="font-medium text-fg">{nextStop}</span></div> : null}
-
       {banner}
     </div>
   );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="text-center">
-      <div className="text-xs text-subtle">{label}</div>
-      <div className="text-base font-semibold tabular-nums text-fg">{value}</div>
-    </div>
-  );
-}
-
-function Divider() {
-  return <div className="h-7 w-px bg-strong" />;
 }
