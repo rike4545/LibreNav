@@ -1532,6 +1532,15 @@ export function MapShell() {
     Boolean(activeRouteSummary?.hasFerry) ||
     waypoints.length > 2;
 
+  // Mirrors the amber chips in the status pill below; on phones the app name
+  // gives way to any of them.
+  const pillHasWarning =
+    trafficUnavailable ||
+    trafficThrottled ||
+    speedLimitsUnavailable ||
+    camerasUnavailable ||
+    (chargerError && preferences.showChargers);
+
   const mapActions = (
     <>
       <IconButton label="Recenter" onClick={() => setRecenterToken((token) => token + 1)}>
@@ -1641,7 +1650,18 @@ export function MapShell() {
             */}
             <div className="pointer-events-auto flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 shadow-panel">
               <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-              <span className="hidden text-sm font-semibold sm:inline">{appEnv.appName}</span>
+              {/* Shown on phones too: a bare dot read as an unlabelled glyph.
+                  But a warning chip matters more than the name, so on phones
+                  the name steps aside whenever one is showing. Otherwise both
+                  truncate and "Road data limited" turns into "Road data …". */}
+              <span
+                className={cn(
+                  'text-sm font-semibold',
+                  pillHasWarning ? 'hidden sm:inline' : 'max-w-[7rem] truncate sm:max-w-none'
+                )}
+              >
+                {appEnv.appName}
+              </span>
               {geoDenied ? <span className="hidden text-xs text-amber-800 dark:text-amber-400 sm:inline">GPS off</span> : null}
               {recording ? (
                 <span className="flex shrink-0 items-center gap-1.5 text-xs text-rose-700 dark:text-rose-300">

@@ -530,7 +530,9 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint?: stri
         aria-checked={checked}
         aria-label={label}
         onClick={() => onChange(!checked)}
-        className={cn('mt-0.5 h-6 w-11 shrink-0 rounded-full p-0.5 transition', checked ? 'bg-sky-500' : 'bg-strong')}
+        // The off track uses the subtle token rather than strong: strong sat
+        // at about 1.2:1 against the panel, too faint to see as a control.
+        className={cn('mt-0.5 h-6 w-11 shrink-0 rounded-full p-0.5 transition', checked ? 'bg-sky-500' : 'bg-subtle')}
       >
         <span className={cn('block h-5 w-5 rounded-full bg-white transition-transform', checked && 'translate-x-5')} />
       </button>
