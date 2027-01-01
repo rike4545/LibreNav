@@ -34,7 +34,7 @@ jobs:
           O: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           if [ -n "$A" ] || [ -n "$O" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Neither ANTHROPIC_API_KEY nor CLAUDE_CODE_OAUTH_TOKEN is set; skipping Claude."; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.key.outputs.present == 'true'
         with:
           fetch-depth: 1
